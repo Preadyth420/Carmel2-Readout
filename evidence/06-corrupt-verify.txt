@@ -1,0 +1,29 @@
+BdsDxe: loading Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:03.0-1" from PciRoot(0x0)/Pci(0x3,0x0)/USB(0x0,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:03.0-1" from PciRoot(0x0)/Pci(0x3,0x0)/USB(0x0,0x0)
+
+  CARMEL2    /    Setup and boot entries           BACKUP ONLY  0.2
+  -------------------------------------------------------------------
+
+  HP p7-1170t    /    2AC2 rev 2.00    /    AMI 7.16
+  Setup  311 bytes   /   offset 0x4D   /   flags 0x07
+
+  Current    EFI Compatible ROM (0x01)
+
+  USB backup and comparison only. No firmware write functions.
+  Use onboard video. Keep the GTX out. Use a trusted private USB.
+
+  [B]  Back up Setup, Boot#### and BootOrder to this USB
+  [V]  Compare the saved backup with the current firmware
+
+  One action per launch. Esc or timeout cancels.
+  Menu ready   
+  CARMEL2    /    Setup and boot entries           BACKUP ONLY  0.2
+  -------------------------------------------------------------------
+
+  STOP   Missing, invalid or different-PC C2FULL.BAK.
+
+  No firmware write attempted.
+  Last USB status  0x0000000000000000
+
+  Remove the USB, then press Enter to exit.
+  Returns to firmware in 3 minutes.

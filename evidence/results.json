@@ -1,0 +1,116 @@
+{
+  "backup_efi_sha256": "8d33436553acd66346071640a60dfca698b954de989ef12bc6b04fac4b8f110d",
+  "writer_efi_sha256": null,
+  "ovmf_code_sha256": "624e06de18b4fa535e90db7160d00d3d07d206422b89999bf1e27d920264e4e0",
+  "ovmf_vars_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+  "synthetic_data": true,
+  "qemu": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "reset": "Offline deletion of Boot#### and BootOrder only. OVMF regenerates defaults.",
+  "target": "UEFI test app at simulated Windows path. No Windows or physical HP.",
+  "quick": false,
+  "cases": [
+    {
+      "name": "01-baseline",
+      "outcome": "Menu ready",
+      "passed": true,
+      "boot_next_usb": false,
+      "launched_via_restored_boot4142": false,
+      "launched_efi_sha256": "8d33436553acd66346071640a60dfca698b954de989ef12bc6b04fac4b8f110d",
+      "setup_before_sha256": "dfadea7183c5ae45bbc5dd95a0ef97c3922c147df5122ea4594d62a325c12a70",
+      "setup_after_sha256": "dfadea7183c5ae45bbc5dd95a0ef97c3922c147df5122ea4594d62a325c12a70",
+      "backup_sha256": null,
+      "order": "000001000200",
+      "changed_boot_vars": [
+        "Boot0000",
+        "Boot0001",
+        "Boot0002",
+        "BootOrder"
+      ]
+    },
+    {
+      "name": "02-backup",
+      "outcome": "Backup verified",
+      "passed": true,
+      "boot_next_usb": true,
+      "launched_via_restored_boot4142": false,
+      "launched_efi_sha256": "8d33436553acd66346071640a60dfca698b954de989ef12bc6b04fac4b8f110d",
+      "setup_before_sha256": "dfadea7183c5ae45bbc5dd95a0ef97c3922c147df5122ea4594d62a325c12a70",
+      "setup_after_sha256": "dfadea7183c5ae45bbc5dd95a0ef97c3922c147df5122ea4594d62a325c12a70",
+      "backup_sha256": "0afbbbbc56caec8c55023959bde676569b8932eef94f0bd18b278f01d6b3bab2",
+      "order": "4241000001000200",
+      "changed_boot_vars": []
+    },
+    {
+      "name": "03-verify",
+      "outcome": "Backup matches",
+      "passed": true,
+      "boot_next_usb": true,
+      "launched_via_restored_boot4142": false,
+      "launched_efi_sha256": "8d33436553acd66346071640a60dfca698b954de989ef12bc6b04fac4b8f110d",
+      "setup_before_sha256": "dfadea7183c5ae45bbc5dd95a0ef97c3922c147df5122ea4594d62a325c12a70",
+      "setup_after_sha256": "dfadea7183c5ae45bbc5dd95a0ef97c3922c147df5122ea4594d62a325c12a70",
+      "backup_sha256": "0afbbbbc56caec8c55023959bde676569b8932eef94f0bd18b278f01d6b3bab2",
+      "order": "4241000001000200",
+      "changed_boot_vars": []
+    },
+    {
+      "name": "04-no-overwrite",
+      "outcome": "STOP",
+      "passed": true,
+      "boot_next_usb": true,
+      "launched_via_restored_boot4142": false,
+      "launched_efi_sha256": "8d33436553acd66346071640a60dfca698b954de989ef12bc6b04fac4b8f110d",
+      "setup_before_sha256": "dfadea7183c5ae45bbc5dd95a0ef97c3922c147df5122ea4594d62a325c12a70",
+      "setup_after_sha256": "dfadea7183c5ae45bbc5dd95a0ef97c3922c147df5122ea4594d62a325c12a70",
+      "backup_sha256": "0afbbbbc56caec8c55023959bde676569b8932eef94f0bd18b278f01d6b3bab2",
+      "order": "4241000001000200",
+      "changed_boot_vars": []
+    },
+    {
+      "name": "05-disabled-recovery",
+      "outcome": "Cancelled",
+      "passed": true,
+      "boot_next_usb": true,
+      "launched_via_restored_boot4142": false,
+      "launched_efi_sha256": "8d33436553acd66346071640a60dfca698b954de989ef12bc6b04fac4b8f110d",
+      "setup_before_sha256": "dfadea7183c5ae45bbc5dd95a0ef97c3922c147df5122ea4594d62a325c12a70",
+      "setup_after_sha256": "dfadea7183c5ae45bbc5dd95a0ef97c3922c147df5122ea4594d62a325c12a70",
+      "backup_sha256": "0afbbbbc56caec8c55023959bde676569b8932eef94f0bd18b278f01d6b3bab2",
+      "order": "4241000001000200",
+      "changed_boot_vars": []
+    },
+    {
+      "name": "06-corrupt-verify",
+      "outcome": "STOP",
+      "passed": true,
+      "boot_next_usb": true,
+      "launched_via_restored_boot4142": false,
+      "launched_efi_sha256": "8d33436553acd66346071640a60dfca698b954de989ef12bc6b04fac4b8f110d",
+      "setup_before_sha256": "dfadea7183c5ae45bbc5dd95a0ef97c3922c147df5122ea4594d62a325c12a70",
+      "setup_after_sha256": "dfadea7183c5ae45bbc5dd95a0ef97c3922c147df5122ea4594d62a325c12a70",
+      "backup_sha256": "dfdc602a031f43917e9bb092dec628e75baa370ae8d15863337b68c6d4523614",
+      "order": "4241000001000200",
+      "changed_boot_vars": []
+    },
+    {
+      "name": "07-cleared-verify",
+      "outcome": "STOP",
+      "passed": true,
+      "boot_next_usb": false,
+      "launched_via_restored_boot4142": false,
+      "launched_efi_sha256": "8d33436553acd66346071640a60dfca698b954de989ef12bc6b04fac4b8f110d",
+      "setup_before_sha256": "dfadea7183c5ae45bbc5dd95a0ef97c3922c147df5122ea4594d62a325c12a70",
+      "setup_after_sha256": "dfadea7183c5ae45bbc5dd95a0ef97c3922c147df5122ea4594d62a325c12a70",
+      "backup_sha256": "0afbbbbc56caec8c55023959bde676569b8932eef94f0bd18b278f01d6b3bab2",
+      "order": "000001000200",
+      "changed_boot_vars": [
+        "Boot0000",
+        "Boot0001",
+        "Boot0002",
+        "BootOrder"
+      ]
+    }
+  ],
+  "passed": 7,
+  "failed": 0
+}

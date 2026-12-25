@@ -1,3 +1,6 @@
 *.obj
 *.EFI
 *.zip
+*.BAK
+*.bak
+__pycache__/

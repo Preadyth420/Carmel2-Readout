@@ -1,0 +1,3 @@
+PASS 12 archive test groups (synthetic host data)
+PASS Windows path detection, including truncation, inactive and unlisted options
+SHA-256 PASS, 269 cases matched hashlib
