@@ -1,0 +1,75 @@
+Carmel2 Readout 1.0   |   HP Pavilion p7-1170t   |   Windows 10 USB guide
+========================================================================
+
+This independent, unsigned x64 UEFI app reads the stored PCI ROM Priority
+on a Pegatron 2AC2 with BIOS 7.16. It displays a result for you to photograph.
+It cannot fix the PC or tell whether a particular graphics card will work.
+It was tested in a virtual machine. It has not been tested on this HP.
+
+You need a spare FAT32 USB stick and the working onboard graphics.
+Only boot software you trust. This package includes the full source.
+You can skip this test if you are uncomfortable running an unsigned app.
+
+1 / Get the PC ready
+    Leave the GTX 1650 out. Plug the monitor into the motherboard and boot
+    Windows normally. Save your work. If the PC uses BitLocker or device
+    encryption, make sure you have the recovery key before using a boot USB.
+    Never share that key.
+
+2 / Copy the files
+    Right-click the ZIP in File Explorer and choose Extract All.
+    Insert a spare USB stick. In This PC, right-click that USB drive and
+    choose Properties. Check that File system says FAT32. If it doesn't,
+    use another stick. There is no need to erase or format anything.
+    Use an empty drive. If there is already an EFI folder, stop and use
+    another drive. Do not overwrite any existing boot files.
+
+    Copy just the extracted EFI folder onto the USB drive, at the top level.
+    For example, if the USB drive is E, the file must end up here
+
+      E:\EFI\BOOT\BOOTX64.EFI
+
+    Do not copy the ZIP itself, make an extra outer folder, or double-click
+    the .EFI file in Windows. No installer or disk imaging program is needed.
+
+    Optional integrity check in regular Windows PowerShell (adjust E as needed)
+      Get-FileHash E:\EFI\BOOT\BOOTX64.EFI -Algorithm SHA256
+
+    Expected SHA-256 for BOOTX64.EFI
+      04887a2018a5ecaacd6119303689c329ea929ee79c416e6c4dea91d9f471d520
+
+    Compare this with the hash the sender gave you separately too. A hash
+    checks the copy. It cannot establish that the sender is trustworthy.
+
+3 / Boot once
+    Leave the stick plugged directly into a rear USB port. In Windows,
+    select Start > Power > Restart. Immediately tap Esc repeatedly to open
+    the HP Startup Menu. Press F9 for Boot Menu or Boot Device Options.
+    Select your stick under UEFI Boot Sources, or the entry marked UEFI
+    with the stick's name, and press Enter. Avoid Legacy Boot Sources.
+    Do not change the boot order, Secure Boot, antivirus or any BIOS settings.
+
+4 / Share the result
+    The CARMEL2 screen appears automatically. Photograph just that screen,
+    even if it says STOP. No input is needed for the test. Remove the USB
+    stick while the result is showing and press Enter to exit. The app also
+    returns to firmware after about three minutes. If a menu appears, choose
+    Windows Boot Manager or your usual Windows entry, or restart without
+    the USB stick. Do not save any changes in BIOS setup.
+
+If you get stuck
+    Windows started instead? Check the USB path and try F9 at power-on.
+    If the USB is missing, try one other rear USB port with the PC off.
+    Legacy only, security warning, no UEFI USB entry, or file blocked?
+    Stop. Leave protections enabled and report exactly what appeared.
+    No legitimate screen from this app will ask you to install, flash,
+    enter a password, or approve changes.
+
+What the screen means
+    0x01   EFI Compatible ROM is preferred when both formats are offered.
+    0x00   Legacy ROM is preferred when both formats are offered.
+    STOP   A check failed. No priority value was interpreted.
+    Unknown value   The byte does not match either documented choice.
+
+This is separate from Windows boot mode. An EFI preference alone cannot
+confirm the cause of the hang or whether the setting can be changed.
